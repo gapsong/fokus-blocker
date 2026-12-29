@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fokus-Blocker</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Fokus-Blocker</h1>
+
+      <form id="add-form" novalidate>
+        <label for="domain">Website sperren</label>
+        <div class="row">
+          <input
+            id="domain"
+            name="domain"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="example.com"
+            aria-describedby="domain-hint status"
+            required
+          />
+          <button type="submit">Sperren</button>
+        </div>
+        <p id="domain-hint" class="hint">
+          Domain oder Adresse eingeben. Gesperrt wird immer die ganze Domain mit
+          allen Subdomains, z.&nbsp;B. sperrt example.com auch mail.example.com.
+          Ein Pfad in der Adresse wird ignoriert.
+        </p>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <h2 id="list-heading">Gesperrte Websites</h2>
+      <ul id="domains" aria-labelledby="list-heading"></ul>
+      <p id="empty" class="hint" hidden>
+        Keine Website gesperrt. Alle Seiten sind erreichbar.
+      </p>
+
+      <p class="hint footnote">
+        Bereits offene Tabs bleiben offen, bis sie neu geladen werden. Die Liste
+        bleibt nur in diesem Browserprofil gespeichert.
+      </p>
+    </main>
+  </body>
+</html>
