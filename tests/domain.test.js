@@ -119,14 +119,14 @@ test("planAdd picks an id above every existing rule id", () => {
 test("planAdd rejects an exact duplicate", () => {
   assert.deepEqual(planAdd([buildBlockRule(1, "example.com")], "example.com"), {
     ok: false,
-    error: "example.com ist bereits gesperrt.",
+    error: "example.com is already blocked.",
   });
 });
 
 test("planAdd rejects a subdomain of a blocked domain", () => {
   assert.deepEqual(planAdd([buildBlockRule(1, "example.com")], "mail.example.com"), {
     ok: false,
-    error: "mail.example.com ist bereits über example.com gesperrt.",
+    error: "mail.example.com is already blocked by example.com.",
   });
 });
 

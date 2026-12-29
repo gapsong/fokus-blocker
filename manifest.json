@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Fokus-Blocker",
-  "version": "1.0.0",
-  "description": "Sperrt ausgewählte Websites lokal im Browser. Keine Daten verlassen den Browser.",
+  "version": "1.0.1",
+  "description": "Block distracting websites. Your blocklist stays in your browser.",
   "minimum_chrome_version": "111",
   "permissions": ["declarativeNetRequest"],
   "action": {

@@ -27,8 +27,8 @@ async function render() {
       name.textContent = domain;
       const remove = document.createElement("button");
       remove.type = "button";
-      remove.textContent = "Entfernen";
-      remove.setAttribute("aria-label", `${domain} entfernen`);
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", `Remove ${domain}`);
       remove.addEventListener("click", () => removeDomain(id, domain));
       item.append(name, remove);
       return item;
@@ -51,10 +51,7 @@ async function addDomain(rawInput) {
   }
   await dnr.updateDynamicRules(plan.update);
 
-  const notes = [`${parsed.domain} und alle Subdomains sind jetzt gesperrt.`];
-  if (parsed.strippedWww) notes.push("„www.“ wurde weggelassen.");
-  if (parsed.hadPath) notes.push("Der Pfad wurde ignoriert; gesperrt ist die ganze Domain.");
-  showStatus(notes.join(" "), false);
+  showStatus(`Blocked ${parsed.domain} and its subdomains.`, false);
   input.value = "";
   await render();
 }
@@ -65,15 +62,15 @@ async function removeDomain(id, domain) {
   const covering = remaining.find((entry) => isCoveredBy(domain, entry.domain));
   showStatus(
     covering
-      ? `${domain} ist weiterhin über ${covering.domain} gesperrt.`
-      : `Sperre für ${domain} entfernt. Eigene Subdomain-Sperren bleiben bestehen.`,
+      ? `${domain} is still blocked by ${covering.domain}.`
+      : `Removed the rule for ${domain}.`,
     false,
   );
   input.focus();
 }
 
 function reportFailure(error) {
-  showStatus(`Fehler: ${error?.message ?? error}`, true);
+  showStatus(`Error: ${error?.message ?? error}`, true);
 }
 
 form.addEventListener("submit", (event) => {

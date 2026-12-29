@@ -1,36 +1,25 @@
-# Fokus-Blocker
-
-**Block distracting sites in your browser.** A small extension for Chrome, Brave, and Edge. Your blocklist stays in your browser profile. No account, backend, or telemetry.
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img alt="Fokus-Blocker" src="docs/logo-light.svg" width="480">
+  </picture>
+</h1>
 
 <p align="center">
-  <img src="docs/popup.png" width="340" alt="The German Fokus-Blocker popup with one example domain on the blocklist">
+  <b>Block distracting sites in Chrome, Brave, and Edge.</b><br>
+  Local blocklist. No account, server, or tracking.
+</p>
+
+<p align="center">
+  <img src="docs/popup.png" width="340" alt="Fokus-Blocker popup with an example domain blocked">
 </p>
 
 ## Quick start
 
-1. On GitHub, choose **Code → Download ZIP** and extract it. Keep the extracted folder somewhere permanent.
-2. Open the extensions page: `chrome://extensions`, `brave://extensions`, or `edge://extensions`.
-3. Turn on **Developer mode**, click **Load unpacked**, and select the extracted folder that contains `manifest.json`.
-4. Open **Fokus-Blocker**, enter `youtube.com`, and click **Sperren** (Block). On your next visit, your browser should show a blocked-page error.
+1. Choose **Code → Download ZIP**, then extract it.
+2. Open `chrome://extensions`, `brave://extensions`, or `edge://extensions`. Enable **Developer mode**, click **Load unpacked**, and select the folder containing `manifest.json`.
+3. Open Fokus-Blocker, enter a domain, and click **Block**. Click **Remove** to undo it.
 
-There is no build step. The popup is in German. To unblock a site, click **Entfernen** (Remove) next to it. To uninstall, remove Fokus-Blocker from the browser’s extensions page.
+Blocks the domain and its subdomains on navigation or reload. Embeds are unaffected. No build step.
 
-## What gets blocked
-
-- Adding `example.com` blocks top-level HTTP and HTTPS visits to that domain and its subdomains. Pasting a URL ignores its path, query, and port. A leading `www.` is normally removed.
-- Embedded content on other sites is unaffected. Open tabs are not closed; the block applies on navigation or reload.
-- Rules apply in the browser profile where you add them. Private windows are not covered by default. You can disable or remove the extension at any time.
-
-## Privacy
-
-Fokus-Blocker uses only the `declarativeNetRequest` permission. The browser stores and enforces the rules locally. The extension does not read page contents or browsing history, and it sends no data over the network.
-
-## Test
-
-With Node.js 22 or newer, run:
-
-```sh
-node --test tests/domain.test.js
-```
-
-Blocking and removal were tested in Chrome on Linux. Rules surviving a restart were verified in Chrome for Testing. Brave and Edge are supported targets but were not tested separately.
+**Tests:** `node --test tests/domain.test.js` (Node.js 22+).

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 112" width="480" height="112" role="img" aria-labelledby="title">
+  <title id="title">Fokus-Blocker</title>
+  <g transform="translate(8 8)">
+    <rect width="96" height="96" rx="24" fill="#251b1e"/>
+    <rect x="20" y="23" width="56" height="50" rx="9" fill="none" stroke="#fff0e8" stroke-width="5"/>
+    <path d="M22 37h52" stroke="#fff0e8" stroke-width="4"/>
+    <rect x="33" y="50" width="30" height="10" rx="5" fill="#ff785f"/>
+  </g>
+  <text x="126" y="73" font-family="Arial, Helvetica, sans-serif" font-size="51" font-weight="700" letter-spacing="-2" fill="#fff0e8">Fokus-<tspan fill="#ff785f">Blocker</tspan></text>
+</svg>
